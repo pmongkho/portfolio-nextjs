@@ -21,6 +21,7 @@ function ProjectCaseStudy({ project, index }: { project: Project, index: number 
 					<section><h4>Key features</h4><ul>{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul></section>
 					{project.decisions && <section><h4>Technical decisions</h4>{project.decisions.map(item => <p key={item}>{item}</p>)}</section>}
 					{project.repository && <section className='full'><a className='text-link' href={project.repository} target='_blank' rel='noreferrer'>View repository on GitHub ↗</a></section>}
+					{!project.repository && project.repositoryNote && <section className='full'><p>{project.repositoryNote}</p></section>}
 				</div>
 			</details>
 		</div>
@@ -29,7 +30,7 @@ function ProjectCaseStudy({ project, index }: { project: Project, index: number 
 
 export default function Projects() {
 	return <section id='projects' className='section-shell content-section' aria-labelledby='projects-title'>
-		<div className='section-heading'><p className='eyebrow'>02 / Selected work</p><h2 id='projects-title'>Featured engineering projects.</h2><p>Business systems, real-time processing, and full-stack product development.</p></div>
+		<div className='section-heading'><p className='eyebrow'>02 / Selected work</p><h2 id='projects-title'>Featured engineering projects.</h2><p>Market scanning, client intake, and internal operations tools.</p></div>
 		<div className='projects'>{projects.map((project, index) => <ProjectCaseStudy project={project} index={index} key={project.id} />)}</div>
 		<a className='button' href='https://github.com/pmongkho?tab=repositories' target='_blank' rel='noreferrer'>View more on GitHub ↗</a>
 	</section>

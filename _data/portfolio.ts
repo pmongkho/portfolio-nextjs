@@ -1,6 +1,18 @@
+export const profile = {
+	name: 'Phongsavanh (Eddy) Mongkhonvilay',
+	shortName: 'Eddy Mongkhonvilay',
+	location: 'Emporia, KS',
+	email: 'pmongkho12@gmail.com',
+	portfolio: 'https://www.eddymongkhonvilay.dev/',
+	github: 'https://github.com/pmongkho',
+	linkedin: 'https://www.linkedin.com/in/pmongkho',
+	resume: '/Eddy_Mongkhonvilay_Resume_2026.pdf',
+} as const
+
 export interface ExperienceItem {
 	id: string
 	dates: string
+	location: string
 	organization: string
 	title: string
 	description: string
@@ -19,92 +31,133 @@ export interface Project {
 	architecture?: string[]
 	decisions?: string[]
 	repository?: string
+	repositoryNote?: string
 }
 
 export const experiences: ExperienceItem[] = [
 	{
 		id: 'azula',
-		dates: '2022 — Present',
+		dates: 'Jun 2022 – Present',
+		location: 'Emporia, KS',
 		organization: 'Azula Investment Group LLC',
-		title: 'Full-Stack Software Engineer',
+		title: 'Full-Stack Software Engineer (Founder)',
 		description:
-			'Architected and shipped a suite of custom commercial applications, managing the entire software development lifecycle (SDLC) from initial data modeling through Azure cloud deployment.',
+			'Build and maintain a production client booking, payment, and operations web platform in C#, .NET 8, ASP.NET Core, Angular, TypeScript, and PostgreSQL.',
 		highlights: [
-			'Engineered secure REST APIs using ASP.NET Core, implementing JWT-based authentication mechanisms and high-throughput file-storage pipelines utilizing Azure Blob Storage.',
-			'Designed and optimized complex relational schemas in PostgreSQL and SQL Server, improving data retrieval efficiency for logistics and lead-generation modules.',
-			'Built dynamic, modular user interfaces in Angular, leveraging TypeScript, RxJS, and clean state management to deliver intuitive data visualization dashboards for business stakeholders.',
+			'Wrote RESTful Web APIs using ASP.NET Core Identity, Entity Framework Core migrations, JWT admin auth, and backend unit tests, connecting Square API for payments and Quo SMS for automated client texts.',
+			'Set up normalized PostgreSQL and SQL Server schemas and deployed services, CORS policies, and file-upload workflows on Microsoft Azure (App Services, Blob Storage), Render, and Vercel.',
+			'Built Angular admin dashboards and client intake portals with TypeScript, RxJS, and Tailwind CSS, working directly with staff and clients to troubleshoot bugs and ship workflow updates.',
 		],
 	},
 
 	{
 		id: 'simmons',
-		dates: '2024, 2026',
-		organization: 'Simmons Foods (via Azula Contract)',
-		title: 'Enterprise Software Engineer',
+		dates: 'Oct 2023 – Apr 2025, Dec 2025 – Present',
+		location: 'Emporia, KS',
+		organization: 'Simmons Pet Food, Inc.',
+		title: 'Production & Packaging Operations (Internal Tools)',
 		description:
-			'Digitized legacy operations by designing a centralized Fuel Operations Management System, transitioning a paper-heavy trailer-fueling workflow into a live-tracking software system.',
+			'Work in plant production and packaging operations while building internal web tools that replace paper floor logs and manual spreadsheet prep.',
 		highlights: [
-			'Engineered robust automation layers on top of enterprise Oracle JD Edwards ERP databases, automating high-volume data aggregation and production-planning workflows.',
-			'Eliminated manual data-entry overhead for logistics and operations teams by building custom reporting tools that synthesized disparate data structures into clean operational views.',
+			'Built a Fuel Operations Management web app (ASP.NET Core, Angular, PostgreSQL) with digital entry forms, draft saving, supervisor gauge sign-off workflows, role-based admin pages, and automated email notifications.',
+			'Wrote Python PDF batch-plan sorting tools and Oracle JD Edwards ERP export utilities so operators and supervisors can review daily production numbers faster with fewer manual errors.',
+			'Gathered feedback directly from floor operators and supervisors to fix edge cases and keep internal tools practical during daily shifts.',
 		],
 	},
 
 	{
 		id: 'fhsu',
-		dates: '2023',
+		dates: 'Nov 2023 – Jan 2024',
+		location: 'Hays, KS',
 		organization: 'Fort Hays State University',
-		title: 'Software Developer Internship',
+		title: 'Undergraduate Research Assistant',
 		description:
-			'Accelerated biological research workflows by writing automation scripts to process, clean, and structure high-volume genome sequencing datasets.',
+			'Contributed to PlastomeBurstAndAlign under Dr. Michael Gruenstaedl, refactoring bioinformatics Python modules (Biopython, MAFFT) into cleaner classes for automated genome sequencing alignment.',
 		highlights: [
-			'Collaborated closely with cross-functional academic teams to identify software bottlenecks, debug existing tools, and improve script execution times.',
+			'Wrote and ran benchmarking test scripts to validate genomic dataset extraction and keep multi-step analysis runs dependable.',
 		],
 	},
 ]
 
 export const projects: Project[] = [
 	{
-		id: 'fuel-operations', title: 'Fuel Operations Management System', context: 'Simmons Foods / Enterprise Operations',
-		summary: 'Designed and developed a full-stack operational platform to digitize trailer-fueling workflows and centralize operational tracking.',
+		id: 'market-scanner',
+		title: 'Real-Time Market Scanner & Analyzer',
+		context: 'C#, .NET, ASP.NET Core, SignalR, Angular, PostgreSQL, Docker',
+		summary: 'Provider-neutral market scanner ingesting Alpaca streams into a thread-safe per-symbol state manager with SignalR updates, startup-validated scoring weights, America/New_York market-session classification with DST handling, and PostgreSQL storage.',
+		stack: ['C#', '.NET', 'ASP.NET Core', 'SignalR', 'Angular', 'PostgreSQL', 'Docker'],
+		problem: 'Live market data needs to be ingested, scored, and classified continuously, with session timing that stays correct across America/New_York daylight-saving changes.',
+		role: 'Designed and built the scanner, per-symbol state manager, SignalR dashboard updates, scoring validation, session classification, and PostgreSQL storage.',
+		features: [
+			'Alpaca stream ingestion into a thread-safe per-symbol state manager',
+			'SignalR updates to an Angular dashboard',
+			'Startup-validated scoring weights',
+			'America/New_York market-session classification with DST handling',
+			'PostgreSQL storage for signals, alerts, and outcomes',
+		],
+		architecture: ['Alpaca streams', 'Per-symbol state manager', 'SignalR', 'Angular dashboard', 'PostgreSQL'],
+		decisions: [
+			'Kept the scanner provider-neutral so market-data ingestion stays separate from scoring and dashboard updates.',
+			'Validated scoring weights at startup and stored signals, alerts, and outcomes in PostgreSQL.',
+		],
+		repositoryNote: 'Private repository — code available on request.',
+	},
+	{
+		id: 'ai-consultation',
+		title: 'AI Client Consultation & Intake Platform',
+		context: 'ASP.NET Core, .NET 8, Angular, PostgreSQL, OpenAI API, Docker',
+		summary: 'Multi-tenant-ready consultation app with an Angular frontend, ASP.NET Core REST API, PostgreSQL, OpenAI Responses API for guided project intake and price estimation, unit tests, and Docker Compose.',
+		stack: ['ASP.NET Core', '.NET 8', 'Angular', 'PostgreSQL', 'OpenAI API', 'Docker'],
+		problem: 'Project intake needs a guided consultation path that captures requirements and produces a consistent price estimate.',
+		role: 'Built the Angular frontend, ASP.NET Core REST API, PostgreSQL data layer, OpenAI Responses API intake flow, unit tests, and Docker Compose setup.',
+		features: [
+			'Guided project intake and price estimation',
+			'Angular frontend with ASP.NET Core REST API',
+			'PostgreSQL storage',
+			'OpenAI Responses API consultation flow',
+			'Backend unit tests and Docker Compose for local and deployed environments',
+		],
+		architecture: ['Angular client', 'ASP.NET Core REST API', 'PostgreSQL', 'OpenAI Responses API'],
+		repositoryNote: 'Code available on request.',
+	},
+	{
+		id: 'fuel-operations',
+		title: 'Fuel Operations Management Web App',
+		context: 'Simmons Pet Food, Inc. / Internal Tools',
+		summary: 'Internal web app that replaces paper floor logs with digital entry forms, draft saving, supervisor gauge sign-off workflows, role-based admin pages, and automated email notifications.',
 		stack: ['ASP.NET Core', 'Angular', 'PostgreSQL'],
-		problem: 'Paper-heavy fueling processes required a central way to manage operational records, users, workflows, and reporting.',
-		role: 'Owned the application workflow, API, relational data model, Angular interface, and reporting experience as contract work delivered through Azula.',
-		features: ['Business workflow digitization', 'User and operational record management', 'Reporting', 'Enterprise logistics workflows'],
+		problem: 'Plant fuel operations relied on paper logs and manual tracking, which slowed supervisor review and daily reporting.',
+		role: 'Built the internal Fuel Operations Management web app used in production and packaging operations at Simmons Pet Food, Inc.',
+		features: [
+			'Digital entry forms',
+			'Draft saving',
+			'Supervisor gauge sign-off workflows',
+			'Role-based admin pages',
+			'Automated email notifications',
+		],
 		architecture: ['Angular client', 'ASP.NET Core REST API', 'PostgreSQL'],
+		repositoryNote: 'Private internal repository — code available on request.',
 	},
 	{
-		id: 'trading-scanner', title: 'Real-Time Trading Scanner & Market Analyzer', context: 'Real-time software engineering',
-		summary: 'Engineered an event-driven market scanner that consumes real-time market data through the Alpaca WebSocket API.',
-		stack: ['C#', '.NET', 'Alpaca API', 'WebSockets', 'LINQ'],
-		problem: 'Streaming market data needs to be received, filtered, and evaluated continuously rather than processed as static batches.',
-		role: 'Designed the real-time processing flow and implemented the scanner in C#/.NET.',
-		features: ['WebSocket data streams', 'Asynchronous event processing', 'LINQ-based filtering', 'Concurrent market-data handling'],
-		decisions: ['Used an event-driven WebSocket flow for incoming data and LINQ to express filtering rules.'],
-		repository: 'https://github.com/pmongkho/trading-scanner',
-	},
-	{
-		id: 'tattoo-platform', title: 'AI Tattoo Assistant & Marketplace', context: 'Customer and business workflow platform',
-		summary: 'Designed software connecting customer consultation workflows, AI-assisted planning, lead capture, artist management, and booking-related processes.',
-		stack: ['ASP.NET Core', 'Angular', 'PostgreSQL', 'Azure'],
-		problem: 'Consultation details, leads, media, and artist workflows need a structured path from customer inquiry to business follow-up.',
-		role: 'Translated the business workflow into a full-stack application spanning data design, APIs, interfaces, authentication, and cloud services.',
-		features: ['Consultation and lead workflows', 'Authentication and dashboards', 'Image and file workflows', 'Business and artist management'],
-		architecture: ['Angular client', 'ASP.NET Core API', 'PostgreSQL', 'Azure services'],
-		repository: 'https://github.com/pmongkho/ai-tattoo-assistant',
-	},
-	{
-		id: 'erp-automation', title: 'ERP & Production Planning Automation', context: 'Simmons Foods / Oracle JD Edwards',
-		summary: 'Developed software and data workflows around enterprise Oracle JD Edwards information to support production planning, reporting, and operations.',
-		stack: ['Oracle JD Edwards', 'Angular', 'PostgreSQL', 'Workflow Automation'],
-		problem: 'Production-planning data required aggregation and clearer software views to support operational workflows.',
-		role: 'Built contract software and automation through Azula without exposing confidential business data or proprietary structures.',
-		features: ['Enterprise application integration', 'Data aggregation', 'Operational reporting', 'Production-planning workflows'],
+		id: 'erp-automation',
+		title: 'PDF Batch-Plan Sorting & JD Edwards Export Utilities',
+		context: 'Simmons Pet Food, Inc. / Internal Tools',
+		summary: 'Python PDF batch-plan sorting tools and Oracle JD Edwards ERP export utilities that help operators and supervisors review daily production numbers faster with fewer manual errors.',
+		stack: ['Python', 'Oracle JD Edwards', 'PDF Processing'],
+		problem: 'Daily production review depended on manual spreadsheet prep and slow export of ERP batch-plan documents.',
+		role: 'Wrote the internal Python sorting tools and JD Edwards export utilities used by operators and supervisors.',
+		features: [
+			'PDF batch-plan sorting',
+			'Oracle JD Edwards ERP export utilities',
+			'Faster daily production review',
+			'Fewer manual spreadsheet errors',
+		],
 	},
 ]
 
 export const stackGroups = [
-	{ name: 'Backend', items: ['C#', '.NET 8', 'ASP.NET Core', 'Web APIs', 'Entity Framework Core', 'LINQ'] },
-	{ name: 'Frontend', items: ['Angular', 'TypeScript', 'JavaScript', 'RxJS', 'HTML5', 'CSS3'] },
-	{ name: 'Data', items: ['PostgreSQL', 'SQL Server', 'Relational Database Design', 'Query Optimization'] },
-	{ name: 'Cloud / Engineering', items: ['Microsoft Azure', 'Azure Blob Storage', 'Azure App Services', 'Git', 'GitHub', 'RESTful APIs', 'JWT / Authentication', 'Clean Architecture', 'Business Process Automation'] },
+	{ name: 'Backend', items: ['C#', '.NET 8', 'ASP.NET Core', 'Entity Framework Core', 'ASP.NET Core Identity', 'LINQ', 'RESTful APIs', 'SignalR', 'JSON', 'JWT Auth', 'Swagger', 'Python'] },
+	{ name: 'Frontend', items: ['Angular', 'TypeScript', 'JavaScript (ES6+)', 'RxJS', 'Tailwind CSS', 'HTML5', 'CSS3'] },
+	{ name: 'Databases', items: ['PostgreSQL', 'SQL Server', 'Relational Schema Design', 'EF Core Migrations', 'SQL Queries & Optimization'] },
+	{ name: 'Cloud, DevOps & Integrations', items: ['Microsoft Azure (App Services, Blob Storage)', 'Docker', 'Docker Compose', 'Render', 'Vercel', 'Git', 'GitHub', 'Square API', 'Quo SMS', 'Unit Testing', 'Agile/Scrum'] },
 ] as const
