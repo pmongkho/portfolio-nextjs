@@ -2,13 +2,13 @@ import './globals.css'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-	metadataBase: new URL('https://eddymongkhonvilay.dev'),
+	metadataBase: new URL('https://www.eddymongkhonvilay.dev'),
 	title: 'Phongsavanh “Eddy” Mongkhonvilay | .NET Full-Stack Software Engineer',
-	description: 'Full-stack software engineer specializing in C#, ASP.NET Core, Angular, PostgreSQL, SQL Server, and Azure. Building enterprise applications, operational systems, APIs, and business automation.',
+	description: 'Software engineer with a B.S. in Computer Science building full-stack web applications in C#, .NET 8, ASP.NET Core, Angular, TypeScript, PostgreSQL, and SQL Server.',
 	openGraph: {
 		title: 'Phongsavanh “Eddy” Mongkhonvilay | .NET Full-Stack Software Engineer',
-		description: 'Full-stack software engineer specializing in C#, ASP.NET Core, Angular, PostgreSQL, SQL Server, and Azure.',
-		url: 'https://eddymongkhonvilay.dev', type: 'website', siteName: 'Eddy Mongkhonvilay',
+		description: 'Software engineer with a B.S. in Computer Science building full-stack web applications in C#, .NET 8, ASP.NET Core, Angular, TypeScript, PostgreSQL, and SQL Server.',
+		url: 'https://www.eddymongkhonvilay.dev/', type: 'website', siteName: 'Eddy Mongkhonvilay',
 	},
 	robots: { index: true, follow: true },
 }

@@ -6,7 +6,7 @@ export default function Experience() {
 		<div className='timeline'>
 			{experiences.map((item) => <article className='timeline-item' key={item.id}>
 				<div className='timeline-meta'><p>{item.dates}</p><span aria-hidden='true' /></div>
-				<div><p className='organization'>{item.organization}</p><h3>{item.title}</h3><p>{item.description}</p>
+				<div><p className='organization'>{item.organization}</p><h3>{item.title}</h3><p className='experience-location'>{item.location}</p><p>{item.description}</p>
 					<ul>{item.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
 				</div>
 			</article>)}
